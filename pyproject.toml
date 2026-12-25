@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optreg"
+description = "Search bias-guided surrogate modeling for nanoporous materials discovery (AAAI 2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "torch>=2.1"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["optreg"]
+
+[tool.setuptools.dynamic]
+version = { attr = "optreg.__version__" }
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["optreg/nets.py"]  # kept as published in MatchOpt
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["NPY002"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
